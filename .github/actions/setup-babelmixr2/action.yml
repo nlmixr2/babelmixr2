@@ -100,6 +100,8 @@ runs:
         echo "CCACHE_COMPILERCHECK=content" >> "$GITHUB_ENV"
 
     # lixoftConnectors ships only with Monolix, so it is never installed.
+    # rstan is skipped (slow, unused here); brms, a Suggests of nlmixr2extra
+    # that requires rstan, must be skipped with it or pak cannot solve.
     - uses: r-lib/actions/setup-r-dependencies@v2
       with:
         cache-version: ${{ inputs.cache-version }}
@@ -120,5 +122,6 @@ runs:
           nlmixr2/monolix2rx
           lixoftConnectors=?ignore
           rstan=?ignore
+          brms=?ignore
           ${{ inputs.extra-packages }}
         needs: ${{ inputs.needs }}
