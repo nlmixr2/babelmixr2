@@ -8,9 +8,7 @@
 
 #' Optimizer convergence tolerance derived from `sigdig`
 #'
-#' `10^(-sigdig)` -- the same exponent `sigdig` sets for the ODE `rtol`, so the
-#' optimizer converges to exactly the precision the solve can support (no
-#' chasing below the solver noise floor).  Mirrors `nlmixr2est:::.sigdigOptTol()`.
+#' `10^(-sigdig)`.  Mirrors `nlmixr2est:::.sigdigOptTol()`.
 #'
 #' @param sigdig optimization significant digits
 #' @return the tolerance
@@ -40,27 +38,24 @@
 #' with ONE formula -- the same for every solver (stiff, non-stiff,
 #' auto-switch):
 #'
-#'   `rtol = 10^-sigdig`, `atol = 10^(-sigdig-3)`
+#'   `rtol = max(10^(-2*sigdig), 1e-12)`, `atol = 0.01 * rtol`
 #'
-#' The `rtol` exponent IS `sigdig`, and `atol` sits three orders below.
-#' Sensitivity solves match the main solve (the gradient/covariance are built
-#' from them); steady-state solves run one order looser.  `tighten` shifts every
-#' exponent down by that many orders for a method that needs a tighter solve
-#' than the optimizer target.  Mirrors `nlmixr2est:::.rxControlScaleSigdig()`.
+#' Sensitivity solves match the main solve (the gradient/covariance are
+#' built from them); steady-state solves run one order looser.  Mirrors
+#' `nlmixr2est:::.rxControlScaleSigdig()`.
 #'
 #' @param rxControl an [rxode2::rxControl()] object (modified and returned)
 #' @param sigdig optimization significant digits; `NULL` leaves `rxControl` as-is
 #' @param skip character vector of tolerance field names the user set explicitly
 #'   (e.g. from a `rxControl = list(atol = ...)`); these are left untouched so an
 #'   explicit `atol`/`rtol` overrides the `sigdig`-derived value
-#' @param tighten extra orders of magnitude to tighten every tolerance (default 0)
 #' @return `rxControl` with ODE solver tolerances set from `sigdig`
 #' @author Matthew L. Fidler
 #' @noRd
-.rxControlScaleSigdig <- function(rxControl, sigdig, skip = character(0), tighten = 0) {
+.rxControlScaleSigdig <- function(rxControl, sigdig, skip = character(0)) {
   if (is.null(sigdig) || is.null(rxControl)) return(rxControl)
-  .rtol <- 10^(-(sigdig + tighten))
-  .atol <- 10^(-(sigdig + 3 + tighten))
+  .rtol <- max(10^(-2 * sigdig), 1e-12)
+  .atol <- 0.01 * .rtol
   .set <- function(field, value) {
     if (!(field %in% skip)) rxControl[[field]] <<- rep_len(value, length(rxControl[[field]]))
   }
