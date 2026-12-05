@@ -1314,7 +1314,10 @@ stressLibModels <- function(all=FALSE, n=3L) {
   if (all) return(.db)
   .lin <- .db[.db$linCmt, ]
   .other <- .db[!.db$linCmt, ]
-  .cat <- ifelse(is.na(.other$category), "", .other$category)
+  .cat <- .other$category
+  # nlmixr2lib 0.3.2 has no category column; its models are sampled as one category
+  if (is.null(.cat)) .cat <- rep(NA_character_, nrow(.other))
+  .cat <- ifelse(is.na(.cat), "", .cat)
   .other <- do.call(rbind, lapply(split(.other, .cat), function(d) {
     d[seq_len(min(nrow(d), n)), ]
   }))
