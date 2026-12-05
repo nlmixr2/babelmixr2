@@ -210,7 +210,7 @@ print(fit)
 #> ── Time (sec $time): ──
 #> 
 #>             setup postprocess table compress NONMEM as.nlmixr2
-#> elapsed 0.1018328       0.017 0.034    0.001 100.95      0.865
+#> elapsed 0.1365861        0.02 0.038    0.001 100.95      1.259
 #> 
 #> ── Population Parameters ($parFixed or $parFixedDf): ──
 #> 

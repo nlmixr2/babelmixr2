@@ -209,6 +209,7 @@ anyway:</p>
 <span><span class="co">#&gt; → pruning branches (`if`/`else`) of full model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; → finding duplicate expressions in EBE model...</span></span>
+<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:00:00</span></span>
 <span><span class="co">#&gt; → compiling EBE model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; rxode2 5.1.8.9000 using 2 threads (see ?getRxThreads)</span></span>
@@ -258,8 +259,8 @@ object:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">── Time (sec </span><span style="color: #0000BB; font-weight: bold;">$time</span><span style="font-weight: bold;">): ──</span></span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;              setup preprocess postprocess table compress NONMEM</span></span>
-<span><span class="co">#&gt; elapsed 0.07893066      0.058       0.016 0.028    0.011 320.27</span></span>
+<span><span class="co">#&gt;             setup preprocess postprocess table compress NONMEM</span></span>
+<span><span class="co">#&gt; elapsed 0.0896603      0.069       0.027 0.034    0.012 320.27</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">── Population Parameters (</span><span style="color: #0000BB; font-weight: bold;">$parFixed</span><span style="font-weight: bold;"> or </span><span style="color: #0000BB; font-weight: bold;">$parFixedDf</span><span style="font-weight: bold;">): ──</span></span></span>
 <span><span class="co">#&gt; </span></span>
@@ -341,120 +342,122 @@ wanted to add a covariance step you can with
 <span><span class="co">#&gt; → calculate ∂(f)/∂(η)</span></span>
 <span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:00:00</span></span>
 <span><span class="co">#&gt; → finding duplicate expressions in inner model...</span></span>
+<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:00:00</span></span>
 <span><span class="co">#&gt; → finding duplicate expressions in EBE model...</span></span>
+<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:00:00</span></span>
 <span><span class="co">#&gt; → compiling inner model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; → finding duplicate expressions in FD model...</span></span>
+<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:00:00</span></span>
 <span><span class="co">#&gt; → compiling EBE model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; → compiling events FD model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; calculating covariance matrix</span></span>
-<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:01:37</span></span>
-<span><span class="co">#&gt; Warning: "r,s" not usable (sandwich doubtful); installed "r"</span></span>
-<span><span class="co">#&gt; Warning: "r,s (full)" needs a positive-definite R; using "s (full)"</span></span>
+<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====] 0:01:47</span></span>
+<span><span class="co">#&gt; Warning: "r,s" not usable (S not PD: tka, tktr collinear); installed "r"</span></span>
 <span><span class="co">#&gt; → compress origData in nlmixr2 object, save 27816</span></span>
 <span><span class="co">#&gt; Updated original fit object <span style="color: #BBBB00;">f</span></span></span>
 <span><span class="co">#&gt;                      tktr           tka           tcl            tv</span></span>
-<span><span class="co">#&gt; tktr         1.313554e+07 -1.313669e+07 -1.931309e+02  5.451950e+01</span></span>
-<span><span class="co">#&gt; tka         -1.313669e+07  1.313785e+07  1.931081e+02 -5.448055e+01</span></span>
-<span><span class="co">#&gt; tcl         -1.931309e+02  1.931081e+02  2.559890e-02 -2.316752e-02</span></span>
-<span><span class="co">#&gt; tv           5.451950e+01 -5.448055e+01 -2.316752e-02  2.798847e-02</span></span>
-<span><span class="co">#&gt; prop.err     1.092502e+01 -1.092341e+01 -1.614471e-03  2.319118e-03</span></span>
-<span><span class="co">#&gt; pkadd.err   -1.927787e+01  1.926854e+01 -2.224642e-03  2.267618e-03</span></span>
-<span><span class="co">#&gt; temax        5.741308e+03 -5.744139e+03 -7.283272e-01  1.045915e+00</span></span>
-<span><span class="co">#&gt; tec50       -1.286344e+02  1.286542e+02 -8.626498e-03  1.685571e-02</span></span>
-<span><span class="co">#&gt; tkout        5.160726e+01 -5.160122e+01 -1.518160e-03  4.543488e-04</span></span>
-<span><span class="co">#&gt; te0          4.138382e+01 -4.138024e+01 -3.856261e-03  3.984351e-03</span></span>
-<span><span class="co">#&gt; pdadd.err   -3.985298e+02  3.985417e+02  3.145862e-02 -3.306720e-02</span></span>
-<span><span class="co">#&gt; om.eta.ktr   1.659591e+07 -1.659698e+07 -5.355384e+02  3.574178e+02</span></span>
-<span><span class="co">#&gt; om.eta.ka   -1.660791e+07  1.660897e+07  5.358473e+02 -3.575967e+02</span></span>
-<span><span class="co">#&gt; om.eta.cl    1.793517e+01 -1.792451e+01 -6.907552e-03  7.520048e-03</span></span>
-<span><span class="co">#&gt; om.eta.v     6.081132e+01 -6.082301e+01  2.969828e-04 -9.228597e-04</span></span>
-<span><span class="co">#&gt; om.eta.emax -7.949877e+03  7.937149e+03  5.359037e+00 -5.266417e+00</span></span>
-<span><span class="co">#&gt; om.eta.ec50 -7.890213e+01  7.891290e+01  2.060570e-03 -1.115729e-03</span></span>
-<span><span class="co">#&gt; om.eta.kout  2.548028e+00 -2.548671e+00  1.071224e-04 -2.128247e-04</span></span>
-<span><span class="co">#&gt; om.eta.e0    2.553822e+00 -2.553428e+00 -1.716808e-04  1.780046e-04</span></span>
+<span><span class="co">#&gt; tktr         1.123855e-01  1.145226e-01  6.854545e-03 -1.403791e-02</span></span>
+<span><span class="co">#&gt; tka          1.145226e-01  1.167892e-01  6.959897e-03 -1.430635e-02</span></span>
+<span><span class="co">#&gt; tcl          6.854545e-03  6.959897e-03  3.395494e-03 -1.635840e-04</span></span>
+<span><span class="co">#&gt; tv          -1.403791e-02 -1.430635e-02 -1.635840e-04  3.436428e-03</span></span>
+<span><span class="co">#&gt; prop.err     7.195273e-03  7.320202e-03  6.977211e-04 -1.005756e-03</span></span>
+<span><span class="co">#&gt; pkadd.err   -6.396239e-02 -6.486608e-02 -4.261707e-03  7.095078e-03</span></span>
+<span><span class="co">#&gt; temax        3.858947e-02  3.812122e-02 -2.499059e-03 -8.613252e-03</span></span>
+<span><span class="co">#&gt; tec50       -3.682961e-03 -3.838629e-03 -1.815319e-03 -6.132792e-04</span></span>
+<span><span class="co">#&gt; tkout       -3.066637e-03 -3.158654e-03 -2.092366e-04  2.344889e-04</span></span>
+<span><span class="co">#&gt; te0         -5.631794e-04 -5.388053e-04 -7.908445e-05  1.314280e-04</span></span>
+<span><span class="co">#&gt; pdadd.err    7.912941e-03  8.407633e-03  4.560624e-05  1.037289e-04</span></span>
+<span><span class="co">#&gt; om.eta.ktr  -5.799275e-02 -6.195434e-02 -2.496589e-03  7.497784e-03</span></span>
+<span><span class="co">#&gt; om.eta.ka   -4.516610e-02 -4.842795e-02 -1.771246e-03  5.827571e-03</span></span>
+<span><span class="co">#&gt; om.eta.cl    4.732732e-04  4.793475e-04  4.684718e-04 -1.898399e-04</span></span>
+<span><span class="co">#&gt; om.eta.v    -7.604998e-04 -7.716810e-04 -4.426158e-05  1.357213e-04</span></span>
+<span><span class="co">#&gt; om.eta.emax  1.937384e-04  1.958027e-04  1.627548e-05 -3.347451e-05</span></span>
+<span><span class="co">#&gt; om.eta.ec50  4.263396e-03  4.361627e-03  3.809833e-04 -6.776097e-05</span></span>
+<span><span class="co">#&gt; om.eta.kout  9.752613e-05  9.569554e-05 -1.189405e-05 -3.667853e-05</span></span>
+<span><span class="co">#&gt; om.eta.e0    1.655651e-05  1.377872e-05  9.917545e-06 -1.782994e-05</span></span>
 <span><span class="co">#&gt;                  prop.err     pkadd.err         temax         tec50</span></span>
-<span><span class="co">#&gt; tktr         1.092502e+01 -1.927787e+01  5.741308e+03 -1.286344e+02</span></span>
-<span><span class="co">#&gt; tka         -1.092341e+01  1.926854e+01 -5.744139e+03  1.286542e+02</span></span>
-<span><span class="co">#&gt; tcl         -1.614471e-03 -2.224642e-03 -7.283272e-01 -8.626498e-03</span></span>
-<span><span class="co">#&gt; tv           2.319118e-03  2.267618e-03  1.045915e+00  1.685571e-02</span></span>
-<span><span class="co">#&gt; prop.err     3.624412e-04 -1.322393e-04  1.450938e-01  1.923357e-03</span></span>
-<span><span class="co">#&gt; pkadd.err   -1.322393e-04  4.481039e-03  5.271218e-01  2.797653e-03</span></span>
-<span><span class="co">#&gt; temax        1.450938e-01  5.271218e-01  4.632184e+02  2.701156e+00</span></span>
-<span><span class="co">#&gt; tec50        1.923357e-03  2.797653e-03  2.701156e+00  3.863617e-02</span></span>
-<span><span class="co">#&gt; tkout       -4.932393e-05 -1.681097e-03 -8.829066e-01 -5.929800e-03</span></span>
-<span><span class="co">#&gt; te0          3.646469e-04  2.080497e-04  8.484534e-02  1.267070e-03</span></span>
-<span><span class="co">#&gt; pdadd.err   -2.644508e-03 -6.352102e-03 -3.331044e+00 -3.778865e-02</span></span>
-<span><span class="co">#&gt; om.eta.ktr   2.028959e+01  4.462122e+01  1.602327e+04  4.494507e+00</span></span>
-<span><span class="co">#&gt; om.eta.ka   -2.030137e+01 -4.462190e+01 -1.603341e+04 -4.461735e+00</span></span>
-<span><span class="co">#&gt; om.eta.cl    6.408230e-04  9.280167e-04  3.304835e-01  4.733698e-03</span></span>
-<span><span class="co">#&gt; om.eta.v    -9.596036e-05  4.991846e-04  1.806680e-01 -7.395424e-04</span></span>
-<span><span class="co">#&gt; om.eta.emax -5.693932e-01  5.189019e-01 -4.169582e+02 -4.307418e+00</span></span>
-<span><span class="co">#&gt; om.eta.ec50 -6.172816e-05  9.820112e-05 -3.560844e-01  2.796668e-03</span></span>
-<span><span class="co">#&gt; om.eta.kout -4.414057e-05  1.061596e-04 -3.143548e-04 -4.288588e-04</span></span>
-<span><span class="co">#&gt; om.eta.e0    1.637922e-05 -6.749609e-05 -1.602196e-02 -2.218212e-05</span></span>
+<span><span class="co">#&gt; tktr         7.195273e-03 -6.396239e-02  3.858947e-02 -3.682961e-03</span></span>
+<span><span class="co">#&gt; tka          7.320202e-03 -6.486608e-02  3.812122e-02 -3.838629e-03</span></span>
+<span><span class="co">#&gt; tcl          6.977211e-04 -4.261707e-03 -2.499059e-03 -1.815319e-03</span></span>
+<span><span class="co">#&gt; tv          -1.005756e-03  7.095078e-03 -8.613252e-03 -6.132792e-04</span></span>
+<span><span class="co">#&gt; prop.err     6.342778e-04 -4.726875e-03  2.527686e-04 -3.807431e-04</span></span>
+<span><span class="co">#&gt; pkadd.err   -4.726875e-03  5.289804e-02 -1.206672e-02  1.531374e-03</span></span>
+<span><span class="co">#&gt; temax        2.527686e-04 -1.206672e-02  2.361534e-01  1.129728e-02</span></span>
+<span><span class="co">#&gt; tec50       -3.807431e-04  1.531374e-03  1.129728e-02  7.842074e-03</span></span>
+<span><span class="co">#&gt; tkout       -1.586379e-04  1.477123e-03 -2.121186e-03  1.187482e-03</span></span>
+<span><span class="co">#&gt; te0         -7.480615e-05 -1.517449e-04 -9.511738e-04 -4.862942e-05</span></span>
+<span><span class="co">#&gt; pdadd.err    4.186096e-04 -1.226510e-02 -1.311637e-02  1.600399e-02</span></span>
+<span><span class="co">#&gt; om.eta.ktr  -3.083566e-03  1.942095e-02  1.700730e-02  3.659685e-03</span></span>
+<span><span class="co">#&gt; om.eta.ka   -2.278630e-03  1.364635e-02  1.503534e-02  2.695698e-03</span></span>
+<span><span class="co">#&gt; om.eta.cl    4.544792e-06 -6.794018e-04  2.020260e-04  1.503893e-04</span></span>
+<span><span class="co">#&gt; om.eta.v    -7.416260e-05  8.507993e-04 -1.373896e-03  9.797944e-06</span></span>
+<span><span class="co">#&gt; om.eta.emax  1.881252e-05 -1.234653e-04  6.193809e-05 -1.340325e-05</span></span>
+<span><span class="co">#&gt; om.eta.ec50  3.828183e-04 -4.652966e-03 -6.954150e-03 -1.173786e-03</span></span>
+<span><span class="co">#&gt; om.eta.kout  1.960828e-05 -2.066860e-04  2.365022e-04  1.408277e-04</span></span>
+<span><span class="co">#&gt; om.eta.e0    3.603496e-06  3.085504e-05  1.522869e-04 -6.173814e-07</span></span>
 <span><span class="co">#&gt;                     tkout           te0     pdadd.err    om.eta.ktr</span></span>
-<span><span class="co">#&gt; tktr         5.160726e+01  4.138382e+01 -3.985298e+02  1.659591e+07</span></span>
-<span><span class="co">#&gt; tka         -5.160122e+01 -4.138024e+01  3.985417e+02 -1.659698e+07</span></span>
-<span><span class="co">#&gt; tcl         -1.518160e-03 -3.856261e-03  3.145862e-02 -5.355384e+02</span></span>
-<span><span class="co">#&gt; tv           4.543488e-04  3.984351e-03 -3.306720e-02  3.574178e+02</span></span>
-<span><span class="co">#&gt; prop.err    -4.932393e-05  3.646469e-04 -2.644508e-03  2.028959e+01</span></span>
-<span><span class="co">#&gt; pkadd.err   -1.681097e-03  2.080497e-04 -6.352102e-03  4.462122e+01</span></span>
-<span><span class="co">#&gt; temax       -8.829066e-01  8.484534e-02 -3.331044e+00  1.602327e+04</span></span>
-<span><span class="co">#&gt; tec50       -5.929800e-03  1.267070e-03 -3.778865e-02  4.494507e+00</span></span>
-<span><span class="co">#&gt; tkout        3.261654e-03  2.707665e-04  1.977665e-03  6.515695e+01</span></span>
-<span><span class="co">#&gt; te0          2.707665e-04  1.055396e-03 -4.036171e-03  9.313265e+01</span></span>
-<span><span class="co">#&gt; pdadd.err    1.977665e-03 -4.036171e-03  1.040044e-01 -9.491943e+02</span></span>
-<span><span class="co">#&gt; om.eta.ktr   6.515695e+01  9.313265e+01 -9.491943e+02  2.800845e+07</span></span>
-<span><span class="co">#&gt; om.eta.ka   -6.520989e+01 -9.318392e+01  9.498085e+02 -2.802699e+07</span></span>
-<span><span class="co">#&gt; om.eta.cl    4.981802e-05  1.021682e-03 -1.090309e-02  1.009383e+02</span></span>
-<span><span class="co">#&gt; om.eta.v    -3.563783e-04  3.932531e-05 -5.980469e-04  8.402649e+01</span></span>
-<span><span class="co">#&gt; om.eta.emax  4.445557e-01 -7.885769e-01  6.603191e+00 -5.613287e+04</span></span>
-<span><span class="co">#&gt; om.eta.ec50 -4.614750e-04 -2.368167e-04  3.590812e-04 -1.334083e+02</span></span>
-<span><span class="co">#&gt; om.eta.kout -4.122554e-05 -3.195786e-05  9.397150e-05  3.587217e+00</span></span>
-<span><span class="co">#&gt; om.eta.e0    6.490502e-05  5.728241e-05 -1.065598e-04  3.835523e+00</span></span>
+<span><span class="co">#&gt; tktr        -3.066637e-03 -5.631794e-04  7.912941e-03 -5.799275e-02</span></span>
+<span><span class="co">#&gt; tka         -3.158654e-03 -5.388053e-04  8.407633e-03 -6.195434e-02</span></span>
+<span><span class="co">#&gt; tcl         -2.092366e-04 -7.908445e-05  4.560624e-05 -2.496589e-03</span></span>
+<span><span class="co">#&gt; tv           2.344889e-04  1.314280e-04  1.037289e-04  7.497784e-03</span></span>
+<span><span class="co">#&gt; prop.err    -1.586379e-04 -7.480615e-05  4.186096e-04 -3.083566e-03</span></span>
+<span><span class="co">#&gt; pkadd.err    1.477123e-03 -1.517449e-04 -1.226510e-02  1.942095e-02</span></span>
+<span><span class="co">#&gt; temax       -2.121186e-03 -9.511738e-04 -1.311637e-02  1.700730e-02</span></span>
+<span><span class="co">#&gt; tec50        1.187482e-03 -4.862942e-05  1.600399e-02  3.659685e-03</span></span>
+<span><span class="co">#&gt; tkout        6.883479e-04  3.500616e-05  2.812428e-03  2.660553e-03</span></span>
+<span><span class="co">#&gt; te0          3.500616e-05  1.420403e-04 -1.807621e-04 -5.851493e-04</span></span>
+<span><span class="co">#&gt; pdadd.err    2.812428e-03 -1.807621e-04  1.332108e-01 -1.224784e-02</span></span>
+<span><span class="co">#&gt; om.eta.ktr   2.660553e-03 -5.851493e-04 -1.224784e-02  1.257096e-01</span></span>
+<span><span class="co">#&gt; om.eta.ka    2.123786e-03 -4.821123e-04 -1.033178e-02  1.045044e-01</span></span>
+<span><span class="co">#&gt; om.eta.cl   -4.717019e-05 -3.707037e-05  2.308773e-03 -6.714578e-04</span></span>
+<span><span class="co">#&gt; om.eta.v     3.315836e-05 -3.359140e-05 -3.993965e-04 -4.703861e-04</span></span>
+<span><span class="co">#&gt; om.eta.emax -3.350211e-06 -3.550713e-06 -1.901759e-04 -5.022444e-05</span></span>
+<span><span class="co">#&gt; om.eta.ec50  7.233465e-05  6.952610e-05  1.169674e-03 -1.936150e-03</span></span>
+<span><span class="co">#&gt; om.eta.kout  4.501164e-05 -3.260639e-07 -9.328941e-05  1.121181e-04</span></span>
+<span><span class="co">#&gt; om.eta.e0   -1.567707e-06 -8.901239e-06 -8.412621e-05  6.110918e-05</span></span>
 <span><span class="co">#&gt;                 om.eta.ka     om.eta.cl      om.eta.v   om.eta.emax</span></span>
-<span><span class="co">#&gt; tktr        -1.660791e+07  1.793517e+01  6.081132e+01 -7.949877e+03</span></span>
-<span><span class="co">#&gt; tka          1.660897e+07 -1.792451e+01 -6.082301e+01  7.937149e+03</span></span>
-<span><span class="co">#&gt; tcl          5.358473e+02 -6.907552e-03  2.969828e-04  5.359037e+00</span></span>
-<span><span class="co">#&gt; tv          -3.575967e+02  7.520048e-03 -9.228597e-04 -5.266417e+00</span></span>
-<span><span class="co">#&gt; prop.err    -2.030137e+01  6.408230e-04 -9.596036e-05 -5.693932e-01</span></span>
-<span><span class="co">#&gt; pkadd.err   -4.462190e+01  9.280167e-04  4.991846e-04  5.189019e-01</span></span>
-<span><span class="co">#&gt; temax       -1.603341e+04  3.304835e-01  1.806680e-01 -4.169582e+02</span></span>
-<span><span class="co">#&gt; tec50       -4.461735e+00  4.733698e-03 -7.395424e-04 -4.307418e+00</span></span>
-<span><span class="co">#&gt; tkout       -6.520989e+01  4.981802e-05 -3.563783e-04  4.445557e-01</span></span>
-<span><span class="co">#&gt; te0         -9.318392e+01  1.021682e-03  3.932531e-05 -7.885769e-01</span></span>
-<span><span class="co">#&gt; pdadd.err    9.498085e+02 -1.090309e-02 -5.980469e-04  6.603191e+00</span></span>
-<span><span class="co">#&gt; om.eta.ktr  -2.802699e+07  1.009383e+02  8.402649e+01 -5.613287e+04</span></span>
-<span><span class="co">#&gt; om.eta.ka    2.804555e+07 -1.009865e+02 -8.408013e+01  5.616519e+04</span></span>
-<span><span class="co">#&gt; om.eta.cl   -1.009865e+02  2.867556e-03 -4.742075e-04 -1.805536e+00</span></span>
-<span><span class="co">#&gt; om.eta.v    -8.408013e+01 -4.742075e-04  1.204980e-03  6.600302e-01</span></span>
-<span><span class="co">#&gt; om.eta.emax  5.616519e+04 -1.805536e+00  6.600302e-01  5.435898e+03</span></span>
-<span><span class="co">#&gt; om.eta.ec50  1.335031e+02  3.648359e-04 -1.172744e-03  2.666162e-01</span></span>
-<span><span class="co">#&gt; om.eta.kout -3.589034e+00 -4.321557e-05  7.844665e-05  7.107824e-02</span></span>
-<span><span class="co">#&gt; om.eta.e0   -3.838532e+00  2.074275e-05 -2.878677e-05 -3.179075e-02</span></span>
+<span><span class="co">#&gt; tktr        -4.516610e-02  4.732732e-04 -7.604998e-04  1.937384e-04</span></span>
+<span><span class="co">#&gt; tka         -4.842795e-02  4.793475e-04 -7.716810e-04  1.958027e-04</span></span>
+<span><span class="co">#&gt; tcl         -1.771246e-03  4.684718e-04 -4.426158e-05  1.627548e-05</span></span>
+<span><span class="co">#&gt; tv           5.827571e-03 -1.898399e-04  1.357213e-04 -3.347451e-05</span></span>
+<span><span class="co">#&gt; prop.err    -2.278630e-03  4.544792e-06 -7.416260e-05  1.881252e-05</span></span>
+<span><span class="co">#&gt; pkadd.err    1.364635e-02 -6.794018e-04  8.507993e-04 -1.234653e-04</span></span>
+<span><span class="co">#&gt; temax        1.503534e-02  2.020260e-04 -1.373896e-03  6.193809e-05</span></span>
+<span><span class="co">#&gt; tec50        2.695698e-03  1.503893e-04  9.797944e-06 -1.340325e-05</span></span>
+<span><span class="co">#&gt; tkout        2.123786e-03 -4.717019e-05  3.315836e-05 -3.350211e-06</span></span>
+<span><span class="co">#&gt; te0         -4.821123e-04 -3.707037e-05 -3.359140e-05 -3.550713e-06</span></span>
+<span><span class="co">#&gt; pdadd.err   -1.033178e-02  2.308773e-03 -3.993965e-04 -1.901759e-04</span></span>
+<span><span class="co">#&gt; om.eta.ktr   1.045044e-01 -6.714578e-04 -4.703861e-04 -5.022444e-05</span></span>
+<span><span class="co">#&gt; om.eta.ka    8.711749e-02 -6.429513e-04 -5.540723e-04 -3.343241e-05</span></span>
+<span><span class="co">#&gt; om.eta.cl   -6.429513e-04  5.372807e-04  9.946967e-05 -3.867749e-06</span></span>
+<span><span class="co">#&gt; om.eta.v    -5.540723e-04  9.946967e-05  1.799076e-04 -8.061376e-07</span></span>
+<span><span class="co">#&gt; om.eta.emax -3.343241e-05 -3.867749e-06 -8.061376e-07  1.225914e-06</span></span>
+<span><span class="co">#&gt; om.eta.ec50 -1.359409e-03 -1.328125e-04 -3.744321e-05  1.488216e-05</span></span>
+<span><span class="co">#&gt; om.eta.kout  1.103465e-04 -1.450620e-05 -1.156543e-05  3.335389e-06</span></span>
+<span><span class="co">#&gt; om.eta.e0    4.877558e-05  6.577398e-06  4.414974e-06  4.268257e-07</span></span>
 <span><span class="co">#&gt;               om.eta.ec50   om.eta.kout     om.eta.e0</span></span>
-<span><span class="co">#&gt; tktr        -7.890213e+01  2.548028e+00  2.553822e+00</span></span>
-<span><span class="co">#&gt; tka          7.891290e+01 -2.548671e+00 -2.553428e+00</span></span>
-<span><span class="co">#&gt; tcl          2.060570e-03  1.071224e-04 -1.716808e-04</span></span>
-<span><span class="co">#&gt; tv          -1.115729e-03 -2.128247e-04  1.780046e-04</span></span>
-<span><span class="co">#&gt; prop.err    -6.172816e-05 -4.414057e-05  1.637922e-05</span></span>
-<span><span class="co">#&gt; pkadd.err    9.820112e-05  1.061596e-04 -6.749609e-05</span></span>
-<span><span class="co">#&gt; temax       -3.560844e-01 -3.143548e-04 -1.602196e-02</span></span>
-<span><span class="co">#&gt; tec50        2.796668e-03 -4.288588e-04 -2.218212e-05</span></span>
-<span><span class="co">#&gt; tkout       -4.614750e-04 -4.122554e-05  6.490502e-05</span></span>
-<span><span class="co">#&gt; te0         -2.368167e-04 -3.195786e-05  5.728241e-05</span></span>
-<span><span class="co">#&gt; pdadd.err    3.590812e-04  9.397150e-05 -1.065598e-04</span></span>
-<span><span class="co">#&gt; om.eta.ktr  -1.334083e+02  3.587217e+00  3.835523e+00</span></span>
-<span><span class="co">#&gt; om.eta.ka    1.335031e+02 -3.589034e+00 -3.838532e+00</span></span>
-<span><span class="co">#&gt; om.eta.cl    3.648359e-04 -4.321557e-05  2.074275e-05</span></span>
-<span><span class="co">#&gt; om.eta.v    -1.172744e-03  7.844665e-05 -2.878677e-05</span></span>
-<span><span class="co">#&gt; om.eta.emax  2.666162e-01  7.107824e-02 -3.179075e-02</span></span>
-<span><span class="co">#&gt; om.eta.ec50  8.880918e-03 -1.618907e-04  3.006225e-05</span></span>
-<span><span class="co">#&gt; om.eta.kout -1.618907e-04  5.065139e-05 -6.961210e-06</span></span>
-<span><span class="co">#&gt; om.eta.e0    3.006225e-05 -6.961210e-06  8.816996e-06</span></span></code></pre></div>
+<span><span class="co">#&gt; tktr         4.263396e-03  9.752613e-05  1.655651e-05</span></span>
+<span><span class="co">#&gt; tka          4.361627e-03  9.569554e-05  1.377872e-05</span></span>
+<span><span class="co">#&gt; tcl          3.809833e-04 -1.189405e-05  9.917545e-06</span></span>
+<span><span class="co">#&gt; tv          -6.776097e-05 -3.667853e-05 -1.782994e-05</span></span>
+<span><span class="co">#&gt; prop.err     3.828183e-04  1.960828e-05  3.603496e-06</span></span>
+<span><span class="co">#&gt; pkadd.err   -4.652966e-03 -2.066860e-04  3.085504e-05</span></span>
+<span><span class="co">#&gt; temax       -6.954150e-03  2.365022e-04  1.522869e-04</span></span>
+<span><span class="co">#&gt; tec50       -1.173786e-03  1.408277e-04 -6.173814e-07</span></span>
+<span><span class="co">#&gt; tkout        7.233465e-05  4.501164e-05 -1.567707e-06</span></span>
+<span><span class="co">#&gt; te0          6.952610e-05 -3.260639e-07 -8.901239e-06</span></span>
+<span><span class="co">#&gt; pdadd.err    1.169674e-03 -9.328941e-05 -8.412621e-05</span></span>
+<span><span class="co">#&gt; om.eta.ktr  -1.936150e-03  1.121181e-04  6.110918e-05</span></span>
+<span><span class="co">#&gt; om.eta.ka   -1.359409e-03  1.103465e-04  4.877558e-05</span></span>
+<span><span class="co">#&gt; om.eta.cl   -1.328125e-04 -1.450620e-05  6.577398e-06</span></span>
+<span><span class="co">#&gt; om.eta.v    -3.744321e-05 -1.156543e-05  4.414974e-06</span></span>
+<span><span class="co">#&gt; om.eta.emax  1.488216e-05  3.335389e-06  4.268257e-07</span></span>
+<span><span class="co">#&gt; om.eta.ec50  2.132592e-03  5.266516e-05 -1.036127e-05</span></span>
+<span><span class="co">#&gt; om.eta.kout  5.266516e-05  2.225324e-05  4.027743e-07</span></span>
+<span><span class="co">#&gt; om.eta.e0   -1.036127e-05  4.027743e-07  1.018302e-06</span></span></code></pre></div>
 <p><code>nlmixr2</code> is more generous in what constitutes a
 covariance step. The <code>r,s</code> covariance matrix is the “most”
 successful covariance step for <code>focei</code>, but the system will
@@ -494,6 +497,8 @@ following:</p>
 <span><span class="co">#&gt; → pruning branches (`if`/`else`) of full model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; → finding duplicate expressions in EBE model...</span></span>
+<span><span class="co">#&gt; [====|====|====|====|====|====|====|====|====|====</span></span>
+<span><span class="co">#&gt; ] 0:00:00</span></span>
 <span><span class="co">#&gt; → compiling EBE model...</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> done</span></span>
 <span><span class="co">#&gt; → Calculating residuals/tables</span></span>

@@ -793,6 +793,23 @@ nlmerControl()
 #> $gpuBatch
 #> [1] 16384
 #> 
+#> $.simNames
+#> $.simNames[[1]]
+#> NULL
+#> 
+#> $.simNames[[2]]
+#> NULL
+#> 
+#> 
+#> $ssCmt
+#> NULL
+#> 
+#> $checkModeledRateDur
+#> [1] TRUE
+#> 
+#> $addlDropPastObs
+#> [1] TRUE
+#> 
 #> attr(,"class")
 #> [1] "rxControl"
 #> 
@@ -1367,6 +1384,23 @@ nlmixr2NlmerControl()
 #> 
 #> $gpuBatch
 #> [1] 16384
+#> 
+#> $.simNames
+#> $.simNames[[1]]
+#> NULL
+#> 
+#> $.simNames[[2]]
+#> NULL
+#> 
+#> 
+#> $ssCmt
+#> NULL
+#> 
+#> $checkModeledRateDur
+#> [1] TRUE
+#> 
+#> $addlDropPastObs
+#> [1] TRUE
 #> 
 #> attr(,"class")
 #> [1] "rxControl"

@@ -373,34 +373,34 @@ fit2 <- nlmixr(mod, dsn, est="fmeMcmc")
 #> ✔ done
 #> → Calculating residuals/tables
 #> ✔ done
-#> → compress origData in nlmixr2 object, save 8344
-#> → compress parHistData in nlmixr2 object, save 10216
+#> → compress origData in nlmixr2 object, save 8320
+#> → compress parHistData in nlmixr2 object, save 10224
 
 print(fit2)
 #> ── nlmixr² log-likelihood fmeMcmc ──
 #> 
 #>           OBJF      AIC      BIC Log-likelihood Condition#(Cov) Condition#(Cor)
-#> lPop -1275.217 568.6601 583.3834      -281.3301        200.1968        46.25382
+#> lPop -1270.764 573.1135 587.8367      -283.5567        315.5053        66.82114
 #> 
 #> ── Time (sec $time): ──
 #> 
 #>              setup    optimize covariance preprocess postprocess table compress
-#> elapsed 0.01882725 0.003739063 2.2223e-05      0.048       0.008 0.025    0.018
+#> elapsed 0.02424063 0.003896901 1.6134e-05      0.047       0.021 0.027    0.017
 #>            other
-#> elapsed 1.345411
+#> elapsed 1.476846
 #> 
 #> ── ($parFixed or $parFixedDf): ──
 #> 
-#>        Est.     SE  %RSE   Back-transformed(95%CI)
-#> E0  -0.7825 0.2755 35.20 -0.7825 (-1.322, -0.2426)
-#> Em    4.844  1.075 22.20      4.844 (2.736, 6.952)
-#> E50   2.320 0.3079 13.27      2.320 (1.717, 2.923)
-#> g     2.000  FIXED FIXED                     2.000
+#>        Est.     SE  %RSE    Back-transformed(95%CI)
+#> E0  -0.6431 0.2839 44.15 -0.6431 (-1.200, -0.08665)
+#> Em    4.952  1.242 25.08       4.952 (2.518, 7.386)
+#> E50   2.596 0.3708 14.29       2.596 (1.869, 3.323)
+#> g     2.000  FIXED FIXED                      2.000
 #>  
 #>   Covariance Type ($covMethod): mcmc
 #>   Some strong fixed parameter correlations exist ($cor) :
 #>      cor:Em,E0 cor:E50,E0 cor:E50,Em 
-#>    -0.848    0.00652       0.439  
+#>    -0.855    -0.0690       0.517  
 #>  
 #> 
 #>   Censoring ($censInformation): No censoring
@@ -409,9 +409,9 @@ print(fit2)
 #> # A tibble: 1,000 × 5
 #>   ID      TIME    DV  IPRED      v
 #>   <fct>  <dbl> <dbl>  <dbl>  <dbl>
-#> 1 1     0.0529     0 -0.377 -0.780
-#> 2 1     0.0603     0 -0.378 -0.779
-#> 3 1     0.0710     0 -0.378 -0.778
+#> 1 1     0.0529     0 -0.423 -0.641
+#> 2 1     0.0603     0 -0.423 -0.640
+#> 3 1     0.0710     1 -1.06  -0.639
 #> # ℹ 997 more rows
 
 # you can also get the FME modMCMC output with
@@ -421,14 +421,14 @@ print(fit2)
 # And use it in the summaries from FME, i.e.
 
 summary(fit2$fmeMcmc)
-#>              E0        Em      E50
-#> mean -0.5654944 3.1879493 1.960768
-#> sd    0.2754586 1.0753887 0.307860
-#> min  -0.9487418 0.3892937 1.197740
-#> max   0.5106981 4.8627463 2.773992
-#> q025 -0.7265166 2.7256953 1.770652
-#> q050 -0.6304920 3.3302785 1.941923
-#> q075 -0.5180678 4.1146109 2.176642
+#>              E0        Em       E50
+#> mean -0.5592918 3.2916566 2.0226376
+#> sd    0.2839213 1.2418376 0.3708476
+#> min  -1.0569358 0.3892937 1.1315894
+#> max   0.5106981 4.9520089 2.9009256
+#> q025 -0.7487998 2.3900567 1.6798371
+#> q050 -0.6284958 3.7436788 2.0770533
+#> q075 -0.4860679 4.3367633 2.2874461
 
 pairs(fit2$fmeMcmc)
 #> Warning: argument 1 does not name a graphical parameter

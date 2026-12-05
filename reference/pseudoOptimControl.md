@@ -333,34 +333,34 @@ fit2 <- nlmixr(mod, dsn, est="pseudoOptim")
 #> ✔ done
 #> → Calculating residuals/tables
 #> ✔ done
-#> → compress origData in nlmixr2 object, save 8376
-#> → compress parHistData in nlmixr2 object, save 30120
+#> → compress origData in nlmixr2 object, save 8368
+#> → compress parHistData in nlmixr2 object, save 27456
 
 print(fit2)
 #> ── nlmixr² log-likelihood pseudoOptim ──
 #> 
-#>           OBJF     AIC      BIC Log-likelihood Condition#(Cov) Condition#(Cor)
-#> lPop -696.6074 1147.27 1161.993      -570.6348        399.9608        62.45301
+#>           OBJF      AIC      BIC Log-likelihood Condition#(Cov) Condition#(Cor)
+#> lPop -683.9315 1159.946 1174.669      -576.9728        295.5297        51.47613
 #> 
 #> ── Time (sec $time): ──
 #> 
 #>              setup    optimize covariance preprocess postprocess table compress
-#> elapsed 0.01445748 0.002076935 2.0661e-05      0.048       0.007 0.018    0.026
-#>             other
-#> elapsed 0.5474449
+#> elapsed 0.01250775 0.003138355 1.1928e-05      0.046       0.007 0.019    0.024
+#>            other
+#> elapsed 0.616342
 #> 
 #> ── ($parFixed or $parFixedDf): ──
 #> 
 #>        Est.     SE  %RSE    Back-transformed(95%CI)
-#> E0  -0.6405 0.1210 18.90 -0.6405 (-0.8777, -0.4033)
-#> Em    5.490  1.192 21.72       5.490 (3.153, 7.827)
-#> E50   2.859 0.6150 21.51       2.859 (1.654, 4.065)
+#> E0  -0.7325 0.1198 16.35 -0.7325 (-0.9673, -0.4977)
+#> Em    5.216  1.005 19.27       5.216 (3.246, 7.187)
+#> E50   2.815 0.5565 19.77       2.815 (1.724, 3.906)
 #> g     2.000  FIXED FIXED                      2.000
 #>  
 #>   Covariance Type ($covMethod): r
 #>   Some strong fixed parameter correlations exist ($cor) :
 #>      cor:Em,E0 cor:E50,E0 cor:E50,Em 
-#>     0.353      0.618      0.914  
+#>     0.303      0.605      0.894  
 #>  
 #> 
 #>   Censoring ($censInformation): No censoring
@@ -369,9 +369,9 @@ print(fit2)
 #> # A tibble: 1,000 × 5
 #>   ID      TIME    DV  IPRED      v
 #>   <fct>  <dbl> <dbl>  <dbl>  <dbl>
-#> 1 1     0.0595     0 -0.424 -0.638
-#> 2 1     0.0766     1 -1.06  -0.637
-#> 3 1     0.0843     0 -0.425 -0.636
+#> 1 1     0.0595     1 -1.12  -0.730
+#> 2 1     0.0766     1 -1.12  -0.729
+#> 3 1     0.0843     0 -0.394 -0.728
 #> # ℹ 997 more rows
 
 
