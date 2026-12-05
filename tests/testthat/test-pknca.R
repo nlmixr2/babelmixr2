@@ -1045,8 +1045,8 @@ test_that("est='pknca' with covariates and mixed IV/oral dosing (#102)", {
   )
 
   # Extravascular AUClast starts from zero concentration at the time of dosing.
-  # PKNCA after 0.12.1 returns a direct AUC with a "method" attribute, which
-  # pk.nca() results do not have.
+  # Newer PKNCA returns a direct AUC with a "method" attribute, which pk.nca()
+  # results do not have.
   obs21 <- dat[dat$ID == 21 & dat$EVID == 0, ]
   expect_equal(
     ncaRes$PPORRES[ncaRes$PPTESTCD == "auclast" & ncaRes$ID == 21],
