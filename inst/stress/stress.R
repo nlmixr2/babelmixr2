@@ -1306,7 +1306,8 @@ stressCases <- function() {
 #'
 #' @param all use every model (otherwise every linCmt() model and a
 #'   sample of the others)
-#' @param n number of models per category in the sample
+#' @param n number of models per category in the sample (one category
+#'   when `modeldb` has no category column)
 #' @return data frame of the nlmixr2lib models to use
 #' @noRd
 stressLibModels <- function(all=FALSE, n=3L) {
@@ -1314,7 +1315,12 @@ stressLibModels <- function(all=FALSE, n=3L) {
   if (all) return(.db)
   .lin <- .db[.db$linCmt, ]
   .other <- .db[!.db$linCmt, ]
-  .cat <- ifelse(is.na(.other$category), "", .other$category)
+  .cat <- .other$category
+  # Older nlmixr2lib releases have no category column; their models are sampled as one category
+  if (is.null(.cat)) {
+    .cat <- rep(NA_character_, nrow(.other))
+  }
+  .cat <- ifelse(is.na(.cat), "", .cat)
   .other <- do.call(rbind, lapply(split(.other, .cat), function(d) {
     d[seq_len(min(nrow(d), n)), ]
   }))
