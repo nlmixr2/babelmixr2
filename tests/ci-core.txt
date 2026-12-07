@@ -28,6 +28,7 @@ nonmem-prior
 nonmem-prune
 pknca
 poped
+poped-newind
 psuedoOptim
 sigdig
 units
