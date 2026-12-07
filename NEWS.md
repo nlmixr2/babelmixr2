@@ -4,7 +4,9 @@
   omega block, which they take as given; `nlmixr2est` refuses the block to an
   estimation method that does not say it keeps the tie.  `est="nonmem"`,
   `"monolix"`, `"saemix"` and `"nlmer"` are still refused it.
-
+* The NONMEM/Monolix data conversion drops the hidden `EVID=8` records
+  newer rxode2 adds at lagged doses; Monolix read them as a second
+  administration (`depot(type=2, target=, ...)`)
 * `as.nlmixr2()` on a nonmem2rx import reports NONMEM's objective as the
   OBJF and a log-likelihood, AIC and BIC that include the normal constant
   n log(2 pi), like `nlmixr2(est = "nonmem")`; they were off by that

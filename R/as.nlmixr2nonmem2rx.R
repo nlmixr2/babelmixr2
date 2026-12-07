@@ -90,6 +90,33 @@ nmObjGetControl.nonmem2rx <- function(x, ...) {
   .foceiControl
 }
 
+#' Put an imported eta table on nlmixr2's subject codes
+#'
+#' NONMEM/Monolix write the etas under the data's own IDs, while an nlmixr2
+#' fit keys `etaObf` by the subject code (the position in `idLvl`); with
+#' IDs that skip a number (ie 1-10, 12-33) the tables would otherwise look
+#' up the wrong subject or none at all.
+#'
+#' @param etaObf data frame with the data's ID, the etas and OBJI (or `NULL`)
+#' @param idLvl subject ID levels from `.foceiPreProcessData()`
+#' @return `etaObf` with ID as subject codes, in subject order; unchanged
+#'   when it is `NULL` or has IDs that are not in `idLvl`
+#' @author Matthew L. Fidler
+#' @noRd
+.importEtaObfIds <- function(etaObf, idLvl) {
+  if (is.null(etaObf) || is.null(idLvl)) {
+    return(etaObf)
+  }
+  .id <- match(as.character(etaObf$ID), as.character(idLvl))
+  if (anyNA(.id)) {
+    return(etaObf)
+  }
+  etaObf$ID <- .id
+  etaObf <- etaObf[order(.id), , drop = FALSE]
+  row.names(etaObf) <- NULL
+  etaObf
+}
+
 #' Get the eta matrix of an imported NONMEM/Monolix fit
 #'
 #' @param ui rxode2 ui of the imported model
@@ -200,7 +227,7 @@ as.nlmixr2.nonmem2rx <- function(
       # - $ui for ui fullTheta Full theta information
       env$fullTheta <- .ui$nonmemFullTheta
       # - $etaObf data frame with ID, etas and OBJI
-      env$etaObf <- .ui$nonmemEtaObf
+      env$etaObf <- .importEtaObfIds(.ui$nonmemEtaObf, env$idLvl)
       if (is.null(env$etaObf)) {
         .df <- data.frame(ID = unique(env$dataSav$ID))
         for (.n in .getEtaNames(.ui)) {
