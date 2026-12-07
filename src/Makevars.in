@@ -27,6 +27,10 @@ SHLIB_LD = $(SHLIB_CXXLD)
 ## Makevars is read before shlib.mk defines "all", so without .DEFAULT_GOAL the
 ## first target of the first .d file becomes make's default goal and the shared
 ## library is never linked.
+##
+## Plain "=" and a suffix substitution on OBJECTS (which R passes on make's
+## command line) keep R CMD check from flagging ":=" and $(wildcard ...) as GNU
+## make extensions; -include skips the .d files a clean build has not written.
 ################################################################################
-.DEFAULT_GOAL := all
--include $(wildcard *.d)
+.DEFAULT_GOAL = all
+-include $(OBJECTS:.o=.d)
