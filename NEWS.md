@@ -7,6 +7,10 @@
   through `runCommand`, so for them only the R-side threads vary, with a
   warning (nlmixr2/nlmixr2extra#153)
 
+* The NONMEM/Monolix data conversion drops the hidden `EVID=8` records
+  newer rxode2 adds at lagged doses; Monolix read them as a second
+  administration (`depot(type=2, target=, ...)`)
+
 * `as.nlmixr2()` on a nonmem2rx import reports NONMEM's objective as the
   OBJF and a log-likelihood, AIC and BIC that include the normal constant
   n log(2 pi), like `nlmixr2(est = "nonmem")`; they were off by that

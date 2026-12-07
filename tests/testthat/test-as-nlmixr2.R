@@ -190,6 +190,8 @@ test_that("as.nlmixr2 on a nonmem2rx import keeps NONMEM's objective and adds th
   expect_equal(as.numeric(ll), -(nmObj + 2280 * log(2 * pi)) / 2)
   expect_equal(AIC(fit), -2 * as.numeric(ll) + 2 * attr(ll, "df"))
   expect_equal(BIC(fit), -2 * as.numeric(ll) + log(2280) * attr(ll, "df"))
+})
+
 test_that("as.nlmixr2 on a monolix2rx import counts the observations of the fitted outputs (#270)", {
   skip_on_cran()
 
@@ -264,4 +266,14 @@ test_that(".importEtaMat() only uses etas that match the model (#94)", {
     .obf[, c("ID", "OBJI")],
     2L
   ))
+})
+
+test_that(".importEtaObfIds() keys imported etas by nlmixr2's subject codes", {
+  .obf <- data.frame(ID = c(12L, 1L, 10L), eta.cl = c(0.3, 0.1, 0.2), OBJI = NA_real_)
+  .ret <- .importEtaObfIds(.obf, c("1", "10", "12"))
+  expect_equal(.ret$ID, 1:3)
+  expect_equal(.ret$eta.cl, c(0.1, 0.2, 0.3))
+  # IDs that are not subjects of the data, or no table, are left alone
+  expect_identical(.importEtaObfIds(.obf, c("1", "10")), .obf)
+  expect_null(.importEtaObfIds(NULL, c("1", "10")))
 })

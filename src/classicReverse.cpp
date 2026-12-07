@@ -6,6 +6,7 @@
 // EVID = 2; Non-observation, possibly covariate
 // EVID = 3; Reset ODE states to zero; Non-observation event
 // EVID = 4; Reset and then dose event;  Illegal
+// EVID = 8; Hidden covariate knot at a lagged dose's record time (newer rxode2)
 // EVID = 9; Non-observation event to ini system at time zero; This is to set the INIs at the correct place.
 // EVID = 10-99; mtime events (from ODE system)
 // When EVID > 100
@@ -200,8 +201,9 @@ List convertDataBack(IntegerVector id, NumericVector time, NumericVector amt, Nu
       // 0, 2 and 3 are preserved
       newDvid[i] = curEvid == 3 ? 0 : getDvid(cmt[i], dvidDvid, cmtDvid);
       keepItem[i] = true;
-    } else if ((curEvid) >= 9 && (curEvid) <= 99) {
-      // mtimes and zero events are ignored
+    } else if (curEvid == 8 || (curEvid >= 9 && curEvid <= 99)) {
+      // hidden covariate knots at lagged doses (8), mtimes and zero
+      // events are ignored
       keepItem[i] = false;
     } else {
       // these are doses
