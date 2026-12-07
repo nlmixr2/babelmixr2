@@ -324,10 +324,10 @@ nlmerControl()
 #>        2 
 #> 
 #> $atol
-#> [1] 1e-07
+#> [1] 1e-10
 #> 
 #> $rtol
-#> [1] 1e-04
+#> [1] 1e-08
 #> 
 #> $maxsteps
 #> [1] 70000
@@ -533,10 +533,10 @@ nlmerControl()
 #> [1] TRUE
 #> 
 #> $ssAtol
-#> [1] 1e-06
+#> [1] 1e-09
 #> 
 #> $ssRtol
-#> [1] 0.001
+#> [1] 1e-07
 #> 
 #> $safeZero
 #> [1] 1
@@ -562,16 +562,16 @@ nlmerControl()
 #> [1] 0
 #> 
 #> $atolSens
-#> [1] 1e-07
+#> [1] 1e-10
 #> 
 #> $rtolSens
-#> [1] 1e-04
+#> [1] 1e-08
 #> 
 #> $ssAtolSens
-#> [1] 1e-06
+#> [1] 1e-09
 #> 
 #> $ssRtolSens
-#> [1] 0.001
+#> [1] 1e-07
 #> 
 #> $simVariability
 #> [1] NA
@@ -916,10 +916,10 @@ nlmixr2NlmerControl()
 #>        2 
 #> 
 #> $atol
-#> [1] 1e-07
+#> [1] 1e-10
 #> 
 #> $rtol
-#> [1] 1e-04
+#> [1] 1e-08
 #> 
 #> $maxsteps
 #> [1] 70000
@@ -1125,10 +1125,10 @@ nlmixr2NlmerControl()
 #> [1] TRUE
 #> 
 #> $ssAtol
-#> [1] 1e-06
+#> [1] 1e-09
 #> 
 #> $ssRtol
-#> [1] 0.001
+#> [1] 1e-07
 #> 
 #> $safeZero
 #> [1] 1
@@ -1154,16 +1154,16 @@ nlmixr2NlmerControl()
 #> [1] 0
 #> 
 #> $atolSens
-#> [1] 1e-07
+#> [1] 1e-10
 #> 
 #> $rtolSens
-#> [1] 1e-04
+#> [1] 1e-08
 #> 
 #> $ssAtolSens
-#> [1] 1e-06
+#> [1] 1e-09
 #> 
 #> $ssRtolSens
-#> [1] 0.001
+#> [1] 1e-07
 #> 
 #> $simVariability
 #> [1] NA

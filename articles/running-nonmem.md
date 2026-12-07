@@ -196,7 +196,7 @@ print(f)
 #> ── Time (sec $time): ──
 #> 
 #>             setup preprocess postprocess table compress NONMEM
-#> elapsed 0.1163519      0.085       0.032  0.04    0.015 320.27
+#> elapsed 0.1261577      0.091       0.029 0.044    0.016 320.27
 #> 
 #> ── Population Parameters ($parFixed or $parFixedDf): ──
 #> 
@@ -291,7 +291,7 @@ getVarCov(f)
 #> → compiling events FD model...
 #> ✔ done
 #> calculating covariance matrix
-#> [====|====|====|====|====|====|====|====|====|====] 0:02:18
+#> [====|====|====|====|====|====|====|====|====|====] 0:02:21
 #> Warning: "r,s" not usable (sandwich doubtful); installed "r"
 #> → compress origData in nlmixr2 object, save 27816
 #> Updated original fit object f

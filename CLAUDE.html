@@ -56,12 +56,8 @@
 <h3 id="tests">Tests<a class="anchor" aria-label="anchor" href="#tests"></a></h3>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="va">NOT_CRAN</span><span class="op">=</span>true <span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">"devtools::test()"</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="va">NOT_CRAN</span><span class="op">=</span>true <span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">"devtools::test(filter='nonmem')"</span>   <span class="co"># file name without test- and .R</span></span></code></pre></div>
-<p><code>tests/testthat.R</code> partitions the suite:</p>
-<ul><li>Locally and on CRAN everything runs (estimation files skip themselves on CRAN with <code>skip_on_cran()</code>).</li>
-<li>On CI (<code>CI=true</code>, not CRAN), R-CMD-check runs only the fast subset: all files except those in <code>.slowBatches</code>.</li>
-<li>
-<code>BABELMIXR2_TEST_BATCH=&lt;n&gt;</code> runs only slow batch <code>n</code> (1 = <code>saemix</code>; 2 = <code>nonmem-read</code>, <code>monolix-read</code>, <code>poped</code>, <code>as-nlmixr2</code>; 3 = <code>nonmem-monolix-stress</code>, <code>nonmem-monolix-nlmixr2lib</code>). The weekly <code>.github/workflows/slow-tests.yaml</code> matrix must match the number of batches; update both together.</li>
-<li>
+<p><code>tests/testthat.R</code> runs every file (estimation files skip themselves on CRAN with <code>skip_on_cran()</code>); <code>BABELMIXR2_TEST_FILTER=&lt;regex&gt;</code> narrows it (coverage uses this). CI chooses its own files (see CI below).</p>
+<ul><li>
 <code>BABELMIXR2_STRESS_ALL=true</code> makes the nlmixr2lib sweep use every model.</li>
 <li>On CI/CRAN tests run serially, and on CRAN rxode2 threads are capped at 2.</li>
 </ul></div>
@@ -69,7 +65,15 @@
 <h3 id="r-cmd-check">R CMD check<a class="anchor" aria-label="anchor" href="#r-cmd-check"></a></h3>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/check.html" class="external-link">check</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># or R CMD build . &amp;&amp; R CMD check babelmixr2_*.tar.gz</span></span></code></pre></div>
-<p>CI (<code>.github/workflows/R-CMD-check.yaml</code>) checks macOS, Windows and Ubuntu (release, devel, oldrel-1). Other workflows: <code>test-coverage.yaml</code>, <code>pkgdown.yaml</code>, <code>rhub.yaml</code>, <code>slow-tests.yaml</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="ci">CI<a class="anchor" aria-label="anchor" href="#ci"></a></h3>
+<p><code>.github/workflows/ci.yaml</code> runs in two tiers (as in rxode2 and nlmixr2est):</p>
+<ul><li>
+<strong>fast</strong> (every push to a pull request or main, or a <code>/ci</code> comment): <code>R CMD check --as-cran</code> on Ubuntu release, and the NOT_CRAN tests listed in <code>tests/ci-core.txt</code>.</li>
+<li>
+<strong>full</strong> (nightly when main changed, a <code>/cifull</code> comment, or a manual run): adds the check on macOS, Windows, R-devel and oldrel-1, every test file (sharded), coverage and pkgdown.</li>
+</ul><p>Shards are balanced by <code>.github/scripts/ci-shards.R</code> from <code>tests/ci-timings.csv</code>; refresh it from a full run with <code>.github/scripts/ci-test-timings.R</code>. The <code>result</code> job is the single check to require; a failure on main opens a <code>ci-main-failure-&lt;tier&gt;</code> issue. Draft pull requests and documentation-only changes run nothing. Other workflows: <code>pkgdown.yaml</code> (deploy from main), <code>rhub.yaml</code>.</p>
 </div>
 </div>
 <div class="section level2">
@@ -160,7 +164,7 @@
 <h2 id="testing-conventions">Testing Conventions<a class="anchor" aria-label="anchor" href="#testing-conventions"></a></h2>
 <ul><li>Test files are <code>tests/testthat/test-*.R</code>; reference NONMEM/Monolix runs are stored as zip files and directories next to them.</li>
 <li>Guard optional packages with <code>skip_if_not_installed()</code> and slow or estimation-heavy tests with <code>skip_on_cran()</code>.</li>
-<li>A new slow test file belongs in a <code>.slowBatches</code> entry in <code>tests/testthat.R</code>, otherwise it runs in every push/PR CI check.</li>
+<li>A new test file runs only in the nightly full tier until it is listed in <code>tests/ci-core.txt</code>; add it there when it is fast (see <code>tests/ci-timings.csv</code>) so every pull request runs it.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="release--cran-cautions">Release / CRAN Cautions<a class="anchor" aria-label="anchor" href="#release--cran-cautions"></a></h2>
