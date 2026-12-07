@@ -1,0 +1,34 @@
+# Test files (name without "test-" and ".R") that the fast CI tier runs on
+# every pull request with NOT_CRAN=true.  Everything else (the slow fits:
+# saemix, nonmem-read and the NONMEM/Monolix translation sweeps) runs nightly
+# and on /cifull.  The total (see tests/ci-timings.csv) must fit the fast
+# tier's ~15 minute budget across its shards.
+as-nlmixr2
+as-nlmixr2-pktime
+as-tool
+bioavil-works
+c-integer-safety
+convert
+fmeMcmc
+iterPrintControl
+linCmt
+monolix
+monolix-2024-priors
+monolix2rx-ss
+monolix-priors
+monolix-prune
+monolix-read
+nlmer
+nonmem
+nonmem-cens
+nonmem-est
+nonmem-failure
+nonmem-pred
+nonmem-prior
+nonmem-prune
+pknca
+poped
+poped-newind
+psuedoOptim
+sigdig
+units

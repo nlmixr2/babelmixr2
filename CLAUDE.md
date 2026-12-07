@@ -33,17 +33,10 @@ NOT_CRAN=true Rscript -e "devtools::test()"
 NOT_CRAN=true Rscript -e "devtools::test(filter='nonmem')"   # file name without test- and .R
 ```
 
-`tests/testthat.R` partitions the suite:
+`tests/testthat.R` runs every file (estimation files skip themselves on
+CRAN with `skip_on_cran()`); `BABELMIXR2_TEST_FILTER=<regex>` narrows it
+(coverage uses this). CI chooses its own files (see CI below).
 
-- Locally and on CRAN everything runs (estimation files skip themselves
-  on CRAN with `skip_on_cran()`).
-- On CI (`CI=true`, not CRAN), R-CMD-check runs only the fast subset: all
-  files except those in `.slowBatches`.
-- `BABELMIXR2_TEST_BATCH=<n>` runs only slow batch `n`
-  (1 = `saemix`; 2 = `nonmem-read`, `monolix-read`, `poped`, `poped-newind`,
-  `as-nlmixr2`; 3 = `nonmem-monolix-stress`, `nonmem-monolix-nlmixr2lib`).
-  The weekly `.github/workflows/slow-tests.yaml` matrix must match the
-  number of batches; update both together.
 - `BABELMIXR2_STRESS_ALL=true` makes the nlmixr2lib sweep use every model.
 - On CI/CRAN tests run serially, and on CRAN rxode2 threads are capped at 2.
 
@@ -53,9 +46,23 @@ NOT_CRAN=true Rscript -e "devtools::test(filter='nonmem')"   # file name without
 devtools::check()   # or R CMD build . && R CMD check babelmixr2_*.tar.gz
 ```
 
-CI (`.github/workflows/R-CMD-check.yaml`) checks macOS, Windows and
-Ubuntu (release, devel, oldrel-1). Other workflows: `test-coverage.yaml`,
-`pkgdown.yaml`, `rhub.yaml`, `slow-tests.yaml`.
+### CI
+
+`.github/workflows/ci.yaml` runs in two tiers (as in rxode2 and nlmixr2est):
+
+- **fast** (every push to a pull request or main, or a `/ci` comment):
+  `R CMD check --as-cran` on Ubuntu release, and the
+  NOT_CRAN tests listed in `tests/ci-core.txt`.
+- **full** (nightly when main changed, a `/cifull` comment, or a manual
+  run): adds the check on macOS, Windows, R-devel and oldrel-1, every test
+  file (sharded), coverage and pkgdown.
+
+Shards are balanced by `.github/scripts/ci-shards.R` from
+`tests/ci-timings.csv`; refresh it from a full run with
+`.github/scripts/ci-test-timings.R`. The `result` job is the single check
+to require; a failure on main opens a `ci-main-failure-<tier>` issue.
+Draft pull requests and documentation-only changes run nothing. Other
+workflows: `pkgdown.yaml` (deploy from main), `rhub.yaml`.
 
 ## Architecture
 
@@ -143,8 +150,9 @@ skip when they are absent; translation-only tests must not need them.
   are stored as zip files and directories next to them.
 - Guard optional packages with `skip_if_not_installed()` and slow or
   estimation-heavy tests with `skip_on_cran()`.
-- A new slow test file belongs in a `.slowBatches` entry in
-  `tests/testthat.R`, otherwise it runs in every push/PR CI check.
+- A new test file runs only in the nightly full tier until it is listed in
+  `tests/ci-core.txt`; add it there when it is fast (see
+  `tests/ci-timings.csv`) so every pull request runs it.
 
 ## Release / CRAN Cautions
 
