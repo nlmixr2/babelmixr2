@@ -91,7 +91,7 @@ as.nlmixr2.monolix2rx <- function(
       # - $ui for ui fullTheta Full theta information
       env$fullTheta <- .ui$monolixFullTheta
       # - $etaObf data frame with ID, etas and OBJI
-      env$etaObf <- .ui$monolixEtaObf
+      env$etaObf <- .importEtaObfIds(.ui$monolixEtaObf, env$idLvl)
       if (is.null(env$etaObf)) {
         .df <- data.frame(ID = unique(env$dataSav$ID))
         for (.n in .getEtaNames(.ui)) {
