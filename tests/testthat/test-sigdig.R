@@ -5,22 +5,22 @@
 # foceiControl.  Pure control construction -- no fit, so they run on CRAN.
 
 test_that("sigdig scales the ODE tolerances the nlmixr2est way", {
-  # rtol = 10^-sigdig, atol = 10^(-sigdig-3); sens matches the main solve,
-  # steady-state one order looser
+  # rtol = max(10^(-2*sigdig), 1e-12), atol = 0.01*rtol; sens matches the
+  # main solve, steady-state one order looser
   for (.f in list(nlmerControl, fmeMcmcControl, pseudoOptimControl, saemixControl)) {
     .c4 <- .f(sigdig = 4)$rxControl
-    expect_equal(.c4$rtol, 1e-4)
-    expect_equal(.c4$atol, 1e-7)
-    expect_equal(.c4$rtolSens, 1e-4)
-    expect_equal(.c4$atolSens, 1e-7)
-    expect_equal(.c4$ssRtol, 1e-3)
-    expect_equal(.c4$ssAtol, 1e-6)
+    expect_equal(.c4$rtol, 1e-8)
+    expect_equal(.c4$atol, 1e-10)
+    expect_equal(.c4$rtolSens, 1e-8)
+    expect_equal(.c4$atolSens, 1e-10)
+    expect_equal(.c4$ssRtol, 1e-7)
+    expect_equal(.c4$ssAtol, 1e-9)
 
     .c6 <- .f(sigdig = 6)$rxControl
-    expect_equal(.c6$rtol, 1e-6)
-    expect_equal(.c6$atol, 1e-9)
-    expect_equal(.c6$rtolSens, 1e-6)
-    expect_equal(.c6$ssRtol, 1e-5)
+    expect_equal(.c6$rtol, 1e-12)
+    expect_equal(.c6$atol, 1e-14)
+    expect_equal(.c6$rtolSens, 1e-12)
+    expect_equal(.c6$ssRtol, 1e-11)
   }
 })
 
@@ -40,7 +40,7 @@ test_that("an explicit rxControl list overrides sigdig for the fields it names",
   # skip mechanism: a user atol wins, everything else still follows sigdig
   .c <- fmeMcmcControl(sigdig = 4, rxControl = list(atol = 1e-12))$rxControl
   expect_equal(.c$atol, 1e-12)   # user value preserved
-  expect_equal(.c$rtol, 1e-4)    # still sigdig-derived
+  expect_equal(.c$rtol, 1e-8)    # still sigdig-derived
 })
 
 test_that("sigdigTable follows sigdig unless given", {
