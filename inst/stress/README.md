@@ -241,8 +241,8 @@ used in a CI job on a machine with NONMEM or Monolix.
 
 The translate mode runs in the babelmixr2 tests
 (`tests/testthat/test-nonmem-monolix-stress.R` and
-`tests/testthat/test-nonmem-monolix-nlmixr2lib.R`). These are part of
-slow-test batch 3 (`BABELMIXR2_TEST_BATCH=3`). Set
+`tests/testthat/test-nonmem-monolix-nlmixr2lib.R`). These run in the
+nightly full CI tier (or on a `/cifull` comment). Set
 `BABELMIXR2_STRESS_ALL=true` to test every nlmixr2lib model instead of a
 sample.
 
