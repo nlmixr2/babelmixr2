@@ -23,3 +23,5 @@
 ^\.RData$
 ^\.Rhistory$
 ^src/compile_commands\.json$
+^tests/ci-core\.txt$
+^tests/ci-timings\.csv$
