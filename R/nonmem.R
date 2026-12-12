@@ -1358,7 +1358,7 @@ rex::register_shortcuts("babelmixr2")
   .tmp <- rxode2::rxToSE(.tmp)
   .tmp <- get(.tmp, envir = rxUiGetNonememModelEnv$rxS)
   .tmp <- rxode2::rxFromSE(.tmp)
-  .tmp <- .nonmemReplaceThetaEtaWithNames(.tmp, ui)
+  .tmp <- .bblIfelseToBlend(.nonmemReplaceThetaEtaWithNames(.tmp, ui))
   .extra <- paste0(.nonmemReplaceNonmemThetaWithMu(.rxToNonmem(.tmp, ui = ui), ui), .babelmixr2Deparse(x))
   .pre <- .nonmemReplaceNonmemThetaWithMu(.rxToNonmemFlushPrefixLines(ui), ui)
   .nonmemSetCmtProperty(ui, .state, .extra, type = "init", pre = .pre)
@@ -1385,7 +1385,8 @@ rex::register_shortcuts("babelmixr2")
   .tmp <- rxode2::rxToSE(.tmp)
   .tmp <- get(.tmp, envir = rxUiGetNonememModelEnv$rxS)
   .tmp <- rxode2::rxFromSE(.tmp)
-  .tmp <- .nonmemReplaceThetaEtaWithNames(.tmp, ui)
+  # newer rxode2 writes an if/else property as ifelse()
+  .tmp <- .bblIfelseToBlend(.nonmemReplaceThetaEtaWithNames(.tmp, ui))
   # The property is written in $PK apart from the other lines, so it
   # neither reuses a protection defined elsewhere (like $DES) nor lets
   # other lines reuse its protection before it is defined

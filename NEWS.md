@@ -4,6 +4,10 @@
   omega block, which they take as given; `nlmixr2est` refuses the block to an
   estimation method that does not say it keeps the tie.  `est="nonmem"`,
   `"monolix"`, `"saemix"` and `"nlmer"` are still refused it.
+* NONMEM and Monolix models with pruned `if`/`else` (or `ifelse()`) and
+  conditional `f()`/`alag()` translate again with newer `rxode2`, which
+  writes a pruned branch as `ifelse()`; babelmixr2 writes it as an arithmetic
+  blend of the branches, as before.
 * `est="nlmer"` fits again with current `nlmixr2est`, which stopped with
   "$ operator not defined for this S4 class" when it checked the lme4 fit
   for an early stop.
