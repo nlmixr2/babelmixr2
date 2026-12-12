@@ -62,6 +62,37 @@
   any(vapply(ui$lstExpr, .needs, logical(1), USE.NAMES = FALSE))
 }
 
+#' Write each `ifelse()` as an arithmetic blend of its branches
+#'
+#' Newer `rxode2` prunes `if`/`else` to `ifelse()`, which NONMEM and
+#' Monolix cannot write; `ifelse(c, a, b)` becomes
+#' `(c)*(a)+(1-(c))*(b)`, the form older `rxode2` wrote.  A condition
+#' that is not a comparison or logical operation is tested as
+#' `(c)!=0`, so it is 0/1.
+#'
+#' @param x expression
+#' @return expression without `ifelse()`
+#' @noRd
+#' @author Matthew L. Fidler
+.bblIfelseToBlend <- function(x) {
+  if (!is.call(x)) {
+    return(x)
+  }
+  x[-1] <- lapply(as.list(x)[-1], .bblIfelseToBlend)
+  if (!identical(x[[1]], quote(`ifelse`)) || length(x) != 4L) {
+    return(x)
+  }
+  .c <- x[[2]]
+  while (is.call(.c) && identical(.c[[1]], quote(`(`))) {
+    .c <- .c[[2]]
+  }
+  .logical <- c(">", "<", ">=", "<=", "==", "!=", "!", "&&", "||", "&", "|")
+  if (!(is.call(.c) && is.name(.c[[1]]) && as.character(.c[[1]]) %in% .logical)) {
+    .c <- bquote((.(.c)) != 0)
+  }
+  bquote((.(.c)) * (.(x[[3]])) + (1 - (.(.c))) * (.(x[[4]])))
+}
+
 #' Prune the `if`/`else` branches of the model to estimate
 #'
 #' This uses `rxode2`'s branch pruning to write each `if`/`else`
@@ -88,6 +119,7 @@
     strAssign = rxode2::rxModelVars(.ui)$strAssign
   )
   .pruned <- as.list(str2lang(paste0("{", .pruned, "}")))[-1]
+  .pruned <- lapply(.pruned, .bblIfelseToBlend)
   .new <- rxode2::rxUiDecompress(.ui)
   suppressMessages(rxode2::model(.new) <- .pruned)
   .new <- rxode2::rxUiDecompress(.new)

@@ -196,6 +196,15 @@ test_that("models without if/else are not changed by pruning (#11)", {
   expect_identical(.env$ui, .ui)
 })
 
+test_that("a pruned ifelse() is written as an arithmetic blend", {
+  .e <- .bblIfelseToBlend(quote(b <- ifelse(x > 1, 2, ifelse(SEX, 3, b))))
+  expect_false(grepl("ifelse", paste(deparse(.e), collapse = "")))
+  .f <- function(x, SEX, b) eval(.e[[3]])
+  expect_equal(.f(2, 0, 4), 2)
+  expect_equal(.f(0, 2, 4), 3)
+  expect_equal(.f(0, 0, 4), 4)
+})
+
 test_that("prune=\"auto\" only prunes when needed (#11)", {
   .simple <- function() {
     ini({
