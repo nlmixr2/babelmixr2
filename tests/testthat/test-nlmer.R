@@ -164,4 +164,5 @@ test_that("nlmer fits linCmt() models", {
             nlmerControl(tolPwrss=1e-6, optCtrl=list(maxfun=10), returnNlmer=FALSE)))
   expect_true(inherits(fit, "nlmixr2FitData"))
   expect_true(is.finite(fit$objective))
+  expect_true(inherits(fit$env$nlmer, "merMod"))
 })

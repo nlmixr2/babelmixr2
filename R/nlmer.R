@@ -200,6 +200,7 @@
 #' @return Named numeric theta vector
 #' @noRd
 .nlmerGetTheta <- function(nlmerMod, ui) {
+  nlmerMod <- .nlmerUnwrap(nlmerMod)
   .f <- lme4::fixef(nlmerMod)
   .predDf <- ui$predDf
   .errType <- .predDf$errType
@@ -266,12 +267,19 @@
 # Family-level fit (assembles the nlmixr2 result environment)
 # -----------------------------------------------------------------------
 
+# nlmixr2est's generic fit reads `.ret$nlmer$nlmStopped`, which errors on
+# the S4 merMod ("$ operator not defined for this S4 class").  While the fit
+# is assembled the merMod is held in a list; nlmixr2Est.nlmer() restores it.
+.nlmerUnwrap <- function(x) {
+  if (inherits(x, "babelmixr2NlmerWrap")) x$fit else x
+}
+
 .nlmerFamilyFit <- function(env, ...) {
-  nlmixr2est::.nlmFamilyFitGeneric(
+  .ret <- nlmixr2est::.nlmFamilyFitGeneric(
     env, "nlmer", .nlmerFitModel, .nlmerGetTheta,
     controlToFocei = .nlmerControlToFoceiControl,
     returnFlag = "returnNlmer",
-    objective = function(.fit) -2.0 * as.numeric(logLik(.fit)),
+    objective = function(.fit) -2.0 * as.numeric(logLik(.nlmerUnwrap(.fit))),
     emitFitWarnings = TRUE,
     extra = paste0(" by ", crayon::bold$yellow("maximum likelihood (lme4::nlmer)")),
     # merMod is S4 (no `$` access); cov/covMethod are set in postSetup instead
@@ -306,8 +314,17 @@
       # nlmixr2CreateOutputFromUi() propagates .ret$parHistData onto the fit.
       .ret$parHistData <- .nlmerGlobal$parHistData
       .nlmerGlobal$parHistData <- NULL
+      if (!rxode2::rxGetControl(.ui, "returnNlmer", FALSE)) {
+        .ret$nlmer <- structure(list(fit = .ret$nlmer, nlmStopped = FALSE),
+                                class = "babelmixr2NlmerWrap")
+      }
       .ret
     })
+  if (inherits(.ret, "nlmixr2FitData")) {
+    .env <- .ret$env
+    .env$nlmer <- .nlmerUnwrap(.env$nlmer)
+  }
+  .ret
 }
 
 # -----------------------------------------------------------------------
