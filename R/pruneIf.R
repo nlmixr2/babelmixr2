@@ -62,6 +62,27 @@
   any(vapply(ui$lstExpr, .needs, logical(1), USE.NAMES = FALSE))
 }
 
+#' Write `ifelse(c, a, b)` as `(c)*(a)+(1-(c))*(b)`
+#'
+#' Newer `rxode2` versions prune `if`/`else` branches to `ifelse()`
+#' calls, which NONMEM and Monolix cannot write; this turns them back
+#' into the arithmetic form.
+#'
+#' @param x quoted expression
+#' @return expression without `ifelse()` calls
+#' @noRd
+#' @author Matthew L. Fidler
+.bblIfelseToArith <- function(x) {
+  if (!is.call(x)) {
+    return(x)
+  }
+  x <- as.call(lapply(as.list(x), .bblIfelseToArith))
+  if (identical(x[[1]], quote(`ifelse`)) && length(x) == 4L) {
+    return(bquote(((.(x[[2]])) * (.(x[[3]])) + (1 - (.(x[[2]]))) * (.(x[[4]])))))
+  }
+  x
+}
+
 #' Prune the `if`/`else` branches of the model to estimate
 #'
 #' This uses `rxode2`'s branch pruning to write each `if`/`else`
@@ -87,7 +108,7 @@
     envir = .env,
     strAssign = rxode2::rxModelVars(.ui)$strAssign
   )
-  .pruned <- as.list(str2lang(paste0("{", .pruned, "}")))[-1]
+  .pruned <- lapply(as.list(str2lang(paste0("{", .pruned, "}")))[-1], .bblIfelseToArith)
   .new <- rxode2::rxUiDecompress(.ui)
   suppressMessages(rxode2::model(.new) <- .pruned)
   .new <- rxode2::rxUiDecompress(.new)

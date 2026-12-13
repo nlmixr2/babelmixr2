@@ -7,6 +7,10 @@
   through `runCommand`, so for them only the R-side threads vary, with a
   warning (nlmixr2/nlmixr2extra#153)
 
+* Pruning `if`/`else` branches for NONMEM and Monolix writes the
+  `ifelse()` calls newer rxode2 prunes to as arithmetic, so pruned models
+  translate again
+
 * The NONMEM/Monolix data conversion drops the hidden `EVID=8` records
   newer rxode2 adds at lagged doses; Monolix read them as a second
   administration (`depot(type=2, target=, ...)`)
