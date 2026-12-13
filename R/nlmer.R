@@ -266,12 +266,37 @@
 # Family-level fit (assembles the nlmixr2 result environment)
 # -----------------------------------------------------------------------
 
+# merMod is S4, so `$` on it errors; nlmixr2est's generic fit reads
+# `.ret$nlmer$nlmStopped`.  Hold the merMod in a list while the generic runs
+# and unwrap it before returning.
+.nlmerWrap <- function(nlmerMod) {
+  structure(list(fit = nlmerMod), class = "babelmixr2NlmerWrap")
+}
+
+.nlmerUnwrap <- function(x) {
+  if (inherits(x, "babelmixr2NlmerWrap")) x$fit else x
+}
+
 .nlmerFamilyFit <- function(env, ...) {
+  .ret <- .nlmerFamilyFitWrapped(env, ...)
+  if (inherits(.ret, "babelmixr2NlmerWrap")) {
+    # returnNlmer = TRUE
+    return(.nlmerUnwrap(.ret))
+  }
+  .env <- .ret$env
+  if (is.environment(.env) && exists("nlmer", envir = .env, inherits = FALSE)) {
+    assign("nlmer", .nlmerUnwrap(get("nlmer", envir = .env, inherits = FALSE)), envir = .env)
+  }
+  .ret
+}
+
+.nlmerFamilyFitWrapped <- function(env, ...) {
   nlmixr2est::.nlmFamilyFitGeneric(
-    env, "nlmer", .nlmerFitModel, .nlmerGetTheta,
+    env, "nlmer", .nlmerFitModel,
+    function(.fit, .ui) .nlmerGetTheta(.nlmerUnwrap(.fit), .ui),
     controlToFocei = .nlmerControlToFoceiControl,
     returnFlag = "returnNlmer",
-    objective = function(.fit) -2.0 * as.numeric(logLik(.fit)),
+    objective = function(.fit) -2.0 * as.numeric(logLik(.nlmerUnwrap(.fit))),
     emitFitWarnings = TRUE,
     extra = paste0(" by ", crayon::bold$yellow("maximum likelihood (lme4::nlmer)")),
     # merMod is S4 (no `$` access); cov/covMethod are set in postSetup instead
@@ -306,6 +331,7 @@
       # nlmixr2CreateOutputFromUi() propagates .ret$parHistData onto the fit.
       .ret$parHistData <- .nlmerGlobal$parHistData
       .nlmerGlobal$parHistData <- NULL
+      .ret$nlmer <- .nlmerWrap(.ret$nlmer)
       .ret
     })
 }
