@@ -266,6 +266,19 @@
 # Family-level fit (assembles the nlmixr2 result environment)
 # -----------------------------------------------------------------------
 
+#' Let `$` read the nlm-only `nlmStopped` flag from an lme4 merMod fit
+#'
+#' nlmixr2est's nlm-family assembly (`.nlmFamilyFitGeneric()`) tests
+#' `fit$nlmStopped` on the raw fit object; an lme4 merMod is S4, so that
+#' errors.  nlmer has no nlm stop flag, so answer `FALSE` for it only and
+#' keep the error for every other name.  Registered as an S3 method in
+#' `zzz.R`.
+#' @noRd
+`$.merMod` <- function(x, name) {
+  if (identical(name, "nlmStopped")) return(FALSE)
+  stop("$ operator not defined for this S4 class", call. = FALSE)
+}
+
 .nlmerFamilyFit <- function(env, ...) {
   nlmixr2est::.nlmFamilyFitGeneric(
     env, "nlmer", .nlmerFitModel, .nlmerGetTheta,

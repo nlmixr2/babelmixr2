@@ -76,6 +76,7 @@ rxode2.api <- names(rxode2::.rxode2ptrs())
   rxode2::.s3register("nlmixr2est::nmObjHandleControlObject", "nlmerControl")
   rxode2::.s3register("rxode2::rxUiDeparse", "nlmerControl")
   rxode2::.s3register("nlmixr2est::nmObjGetFoceiControl", "nlmer")
+  rxode2::.s3register("base::$", "merMod")
   .iniRxode2Ptr()
   .poped$loadInfo <- popedGetLoadedInfo()
 }
