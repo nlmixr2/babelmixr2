@@ -62,6 +62,34 @@
   any(vapply(ui$lstExpr, .needs, logical(1), USE.NAMES = FALSE))
 }
 
+#' Write the `ifelse()` calls left by pruning as arithmetic
+#'
+#' `rxode2`'s branch pruning writes a conditional assignment as
+#' `ifelse(cond, new, old)`, which NONMEM cannot write.  Each such call
+#' becomes the indicator arithmetic `(cond)*(yes) + (1-(cond))*(no)`.
+#'
+#' @param x pruned model expression
+#' @return the expression with `ifelse()` written as arithmetic
+#' @noRd
+#' @author Matthew L. Fidler
+.bblIfelseToArith <- function(x) {
+  if (!is.call(x)) {
+    return(x)
+  }
+  if (identical(x[[1]], quote(`ifelse`)) && length(x) == 4L) {
+    .cond <- call("(", .bblIfelseToArith(x[[2]]))
+    .yes <- call("(", .bblIfelseToArith(x[[3]]))
+    .no <- call("(", .bblIfelseToArith(x[[4]]))
+    return(call("+",
+                call("*", .cond, .yes),
+                call("*", call("(", call("-", 1, .cond)), .no)))
+  }
+  for (.i in seq_along(x)[-1]) {
+    x[[.i]] <- .bblIfelseToArith(x[[.i]])
+  }
+  x
+}
+
 #' Prune the `if`/`else` branches of the model to estimate
 #'
 #' This uses `rxode2`'s branch pruning to write each `if`/`else`
@@ -87,7 +115,7 @@
     envir = .env,
     strAssign = rxode2::rxModelVars(.ui)$strAssign
   )
-  .pruned <- as.list(str2lang(paste0("{", .pruned, "}")))[-1]
+  .pruned <- lapply(as.list(str2lang(paste0("{", .pruned, "}")))[-1], .bblIfelseToArith)
   .new <- rxode2::rxUiDecompress(.ui)
   suppressMessages(rxode2::model(.new) <- .pruned)
   .new <- rxode2::rxUiDecompress(.new)
