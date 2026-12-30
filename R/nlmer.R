@@ -304,7 +304,14 @@
       .ret$omega <- .nlmerGetOmega(.ret$nlmer, .ui)
       # Attach the nlm-recovered parameter history captured in .nlmerFitModel;
       # nlmixr2CreateOutputFromUi() propagates .ret$parHistData onto the fit.
-      .ret$parHistData <- .nlmerGlobal$parHistData
+      # nlmixr2est needs a data.frame here: a NULL history makes it fall back
+      # to `$` on the S4 merMod object, which errors.
+      .ph <- .nlmerGlobal$parHistData
+      .ret$parHistData <- if (is.data.frame(.ph)) {
+        .ph
+      } else {
+        data.frame(iter = integer(0), objf = numeric(0))
+      }
       .nlmerGlobal$parHistData <- NULL
       .ret
     })
