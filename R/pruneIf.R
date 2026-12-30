@@ -62,6 +62,31 @@
   any(vapply(ui$lstExpr, .needs, logical(1), USE.NAMES = FALSE))
 }
 
+#' Write pruned `ifelse()` calls as arithmetic
+#'
+#' `rxode2` prunes `if`/`else` assignments into `ifelse(cond, a, b)`,
+#' which neither NONMEM nor Monolix can translate.  The same selection is
+#' written as `(cond) * a + (1 - (cond)) * b`, where the logical
+#' condition is used as a number (see `.rxToNonmemCondition()`).
+#'
+#' @param x expression parsed from the pruned model
+#' @return expression with every `ifelse()` call rewritten
+#' @noRd
+#' @author Matthew L. Fidler
+.bblIfelseToArith <- function(x) {
+  if (!is.call(x)) {
+    return(x)
+  }
+  x <- as.call(lapply(as.list(x), .bblIfelseToArith))
+  if (identical(x[[1]], quote(`ifelse`)) && length(x) == 4L) {
+    return(substitute(
+      (C) * (A) + (1 - (C)) * (B),
+      list(C = x[[2]], A = x[[3]], B = x[[4]])
+    ))
+  }
+  x
+}
+
 #' Prune the `if`/`else` branches of the model to estimate
 #'
 #' This uses `rxode2`'s branch pruning to write each `if`/`else`
@@ -87,7 +112,7 @@
     envir = .env,
     strAssign = rxode2::rxModelVars(.ui)$strAssign
   )
-  .pruned <- as.list(str2lang(paste0("{", .pruned, "}")))[-1]
+  .pruned <- lapply(as.list(str2lang(paste0("{", .pruned, "}")))[-1], .bblIfelseToArith)
   .new <- rxode2::rxUiDecompress(.ui)
   suppressMessages(rxode2::model(.new) <- .pruned)
   .new <- rxode2::rxUiDecompress(.new)
